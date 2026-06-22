@@ -1,3 +1,5 @@
+using ClientAuthentication;
+using Ghtk.Authorization;
 using Ghtk.Repository;
 
 namespace Ghtk.Api
@@ -8,13 +10,25 @@ namespace Ghtk.Api
         {
             var builder = WebApplication.CreateBuilder(args);
 
+            IClientSourceAuthenticationHandler clientSourceAuthenticationHandler =
+                ClientAuthenticationFactory.CreateClientSourceAuthenticationHandler(builder.Configuration);
+
             builder.Services.AddControllers();
+            builder.Services.AddAuthentication("X-Client-Source").AddXClientSource(
+                options =>
+                {
+                    options.ClientValidator = async (clientSource, token, principle) =>
+                        await clientSourceAuthenticationHandler.ValidateAsync(clientSource);
+                    options.IssuerSigningKey = builder.Configuration["IssuerSigningKey"] ?? "";
+                });
+
             builder.Services.AddMongoDbClient(builder.Configuration);
             builder.Services.AddScoped<IOrderRepository, MongoDbOrderRepository>();
 
             var app = builder.Build();
 
             app.UseHttpsRedirection();
+            app.UseAuthorization();
             app.MapControllers();
 
             app.Run();
