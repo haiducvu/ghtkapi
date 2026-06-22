@@ -1,26 +1,34 @@
-using Microsoft.Extensions.Configuration;
+﻿using Microsoft.Extensions.Configuration;
+using Microsoft.IdentityModel.Protocols;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
-namespace ClientAuthentication;
-
-public class ClientAuthenticationFactory
+namespace ClientAuthentication
 {
-    public static IClientSourceAuthenticationHandler CreateClientSourceAuthenticationHandler(IConfiguration configuration)
+    public class ClientAuthenticationFactory
     {
-        var t = configuration["AuthenticationService"];
-
-        if (t == "SqlServer")
+        public static IClientSourceAuthenticationHandler CreateClientSourceAuthenticationHandler(IConfiguration configuration)
         {
-            return new SqlServerClientSourceAuthenticationHandler(
-                configuration.GetConnectionString("SqlServerAuthenticationService")
-                ?? throw new Exception("Missing SqlServerAuthenticationService connection string"));
-        }
-        if (t == "Remote")
-        {
-            return new RemoteClientSourceAuthenticationHandler(
-                configuration.GetConnectionString("RemoteAuthenticationService")
-                ?? throw new Exception("Missing RemoteAuthenticationService connection string"));
-        }
+            var t = configuration["AuthenticationService"];
 
-        throw new Exception("Invalid authentication service type");
+            if (t == "SqlServer")
+            {
+                return new SqlServerClientSourceAuthenticationHandler(configuration.GetConnectionString("SqlServerAuthenticationService") ?? throw new Exception("Missing SqlServerAuthenticationService connection string"));
+            }
+            else if (t == "Remote")
+            {
+                return new RemoteClientSourceAuthenticationHandler(configuration.GetConnectionString("RemoteAuthenticationService") ?? throw new("Missing RemoteAuthenticationService connection string"));
+            }
+            else if (t == "MongoDb")
+            {
+                return new MongoDbClientSourceAuthenticationHandler(configuration.GetConnectionString("MongoDbAuthenticationService") ?? throw new("Missing MongoDbAuthenticationService connection string"));
+            }
+            else
+
+            throw new Exception("Invalid authentication service type");
+        }
     }
 }
