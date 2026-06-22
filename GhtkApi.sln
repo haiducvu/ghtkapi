@@ -5,6 +5,8 @@ VisualStudioVersion = 17.12.35527.113
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ghtk.Api", "Ghtk.Api/Ghtk.Api.csproj", "{D3DF06EB-5290-4534-B135-AEA084B23E08}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ghtk.Authorization", "Ghtk.Authorization/Ghtk.Authorization.csproj", "{CA9C9EC5-7F8D-491F-9E77-3E3BDF818588}"
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ghtk.Repository.Abstractions", "Ghtk.Repository.Abstractions/Ghtk.Repository.Abstractions.csproj", "{7AFD0072-38EA-45EC-8E0F-5B341A1F366C}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ghtk.Repository.MongoDb", "Ghtk.Repository.MongoDb/Ghtk.Repository.MongoDb.csproj", "{67EF274B-92FD-4F68-AD4A-430CB141FDE9}"
@@ -19,6 +21,10 @@ Global
 		{D3DF06EB-5290-4534-B135-AEA084B23E08}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D3DF06EB-5290-4534-B135-AEA084B23E08}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D3DF06EB-5290-4534-B135-AEA084B23E08}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CA9C9EC5-7F8D-491F-9E77-3E3BDF818588}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CA9C9EC5-7F8D-491F-9E77-3E3BDF818588}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CA9C9EC5-7F8D-491F-9E77-3E3BDF818588}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CA9C9EC5-7F8D-491F-9E77-3E3BDF818588}.Release|Any CPU.Build.0 = Release|Any CPU
 		{7AFD0072-38EA-45EC-8E0F-5B341A1F366C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{7AFD0072-38EA-45EC-8E0F-5B341A1F366C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7AFD0072-38EA-45EC-8E0F-5B341A1F366C}.Release|Any CPU.ActiveCfg = Release|Any CPU
